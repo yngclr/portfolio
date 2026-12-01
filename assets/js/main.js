@@ -157,7 +157,21 @@
   document.querySelectorAll('.cs').forEach(card => {
     card.querySelector('.cs__toggle').addEventListener('click', () => {
       const open = !card.classList.contains('is-open');
-      setCase(card, open);
+      if (open) {
+        // only one case study open at a time
+        const others = [...document.querySelectorAll('.cs.is-open')].filter(c => c !== card);
+        const shiftsAbove = others.some(c => c.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING);
+        others.forEach(c => setCase(c, false));
+        setCase(card, true);
+        if (shiftsAbove || card.getBoundingClientRect().top < 0) {
+          setTimeout(() => {
+            const y = card.getBoundingClientRect().top + window.scrollY - 90;
+            lenis ? lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+          }, reduce ? 0 : 720);
+        }
+        return;
+      }
+      setCase(card, false);
       if (!open) { const y = card.getBoundingClientRect().top + window.scrollY - 90; if (card.getBoundingClientRect().top < 0) (lenis ? lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' })); }
     });
   });
