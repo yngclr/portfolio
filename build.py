@@ -193,7 +193,9 @@ def reels():
 
 GENERATED = {"reels": reels, "gallery": gallery, "funnels": funnels, "featured": featured, "rail": rail, "timeline": timeline, "cases": cases}
 
-layout = (SRC / "layout.html").read_text()
+import time
+ASSET_V = str(int(time.time()))
+layout = (SRC / "layout.html").read_text().replace("assets/css/style.css", "assets/css/style.css?v=" + ASSET_V).replace("assets/js/main.js", "assets/js/main.js?v=" + ASSET_V)
 parts = {p.stem: p.read_text() for p in (SRC / "parts").glob("*.html")}
 
 for page in sorted((SRC / "pages").glob("*.html")):

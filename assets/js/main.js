@@ -184,7 +184,7 @@
   const gbtns = document.querySelectorAll('.gf');
   const gBtn = document.querySelector('[data-more="gallery"]');
   const mobile = () => window.matchMedia('(max-width: 720px)').matches;
-  const gStep = () => (mobile() ? 9 : 12);
+  const gStep = () => (mobile() ? 9 : 8);
   let gShown = 0;
   const gMatching = () => [...document.querySelectorAll('.gt')].filter(t => !t.hidden);
   const gRender = (animateFrom) => {
