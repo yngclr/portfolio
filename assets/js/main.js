@@ -182,12 +182,67 @@
 
   /* ---- creative gallery filter ---- */
   const gbtns = document.querySelectorAll('.gf');
+  const gBtn = document.querySelector('[data-more="gallery"]');
+  const mobile = () => window.matchMedia('(max-width: 720px)').matches;
+  const gStep = () => (mobile() ? 9 : 12);
+  let gShown = 0;
+  const gMatching = () => [...document.querySelectorAll('.gt')].filter(t => !t.hidden);
+  const gRender = (animateFrom) => {
+    const items = gMatching();
+    items.forEach((t, i) => {
+      t.classList.toggle('is-more', i >= gShown);
+      t.classList.toggle('is-new', animateFrom !== undefined && i >= animateFrom && i < gShown);
+    });
+    if (gBtn) {
+      const left = items.length - gShown;
+      gBtn.hidden = items.length <= gStep();
+      gBtn.classList.toggle('is-less', left <= 0);
+      gBtn.innerHTML = left > 0 ? `See more <span>(${left} more)</span> <i aria-hidden="true">↓</i>` : 'Show less <i aria-hidden="true">↓</i>';
+      gBtn.setAttribute('aria-expanded', String(left <= 0));
+    }
+    lenis && lenis.resize && lenis.resize();
+  };
+  const gReset = () => { gShown = gStep(); gRender(); };
   gbtns.forEach(b => b.addEventListener('click', () => {
     gbtns.forEach(x => x.classList.toggle('is-on', x === b));
     const f = b.dataset.f;
     document.querySelectorAll('.gt').forEach(t => { t.hidden = !(f === 'all' || t.dataset.angle === f); });
-    lenis && lenis.resize && lenis.resize();
+    gReset();
   }));
+  if (gBtn) {
+    gReset();
+    gBtn.addEventListener('click', () => {
+      const total = gMatching().length;
+      if (gShown >= total) {
+        gShown = gStep(); gRender();
+        const g = document.querySelector('.gallery'); const y = g.getBoundingClientRect().top + window.scrollY - 90;
+        lenis ? lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' });
+      } else { const from = gShown; gShown = Math.min(total, gShown + gStep()); gRender(from); }
+    });
+  }
+
+  /* ---- reels: see more ---- */
+  const rBtn = document.querySelector('[data-more="reels"]');
+  if (rBtn) {
+    const groups = [...document.querySelectorAll('.reel-group')];
+    let open = false;
+    const rRender = () => {
+      groups.forEach((g, i) => g.classList.toggle('is-more', !open && i > 0));
+      const hiddenVids = groups.slice(1).reduce((n, g) => n + g.querySelectorAll('video').length, 0);
+      rBtn.hidden = groups.length < 2;
+      rBtn.classList.toggle('is-less', open);
+      rBtn.innerHTML = open ? 'Show fewer videos <i aria-hidden="true">↓</i>' : `See more videos <span>(${hiddenVids} more)</span> <i aria-hidden="true">↓</i>`;
+      rBtn.setAttribute('aria-expanded', String(open));
+      lenis && lenis.resize && lenis.resize();
+    };
+    rBtn.addEventListener('click', () => {
+      open = !open;
+      if (!open) groups.slice(1).forEach(g => g.querySelectorAll('video').forEach(v => v.pause()));
+      rRender();
+      if (!open) { const y = document.querySelector('#reels').getBoundingClientRect().top + window.scrollY - 90; lenis ? lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }); }
+    });
+    rRender();
+  }
 
   /* ---- reels ---- */
   const reels = [...document.querySelectorAll('.reel')];

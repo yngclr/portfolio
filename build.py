@@ -156,7 +156,8 @@ def gallery():
         f'<button class="gt" data-angle="{e(g["angle"])}" data-full="{g["src"]}" data-caption="{e(g["angle"])} · {e(g["treatment"])}">'
         f'<img src="{g["src"]}" alt="{e(g["angle"])} ad, {e(g["treatment"])}" loading="lazy"><span>{e(g["angle"])}</span></button>'
         for g in GALLERY)
-    return f'<div class="gfilters" role="toolbar" aria-label="Filter creatives by angle">{btns}</div><div class="ggrid">{tiles}</div>'
+    return (f'<div class="gfilters" role="toolbar" aria-label="Filter creatives by angle">{btns}</div><div class="ggrid" id="ggrid">{tiles}</div>'
+            '<div class="more"><button class="more__btn" data-more="gallery" aria-controls="ggrid"></button></div>')
 
 
 def funnels():
@@ -186,7 +187,8 @@ def reels():
             f'<button class="reel__play" aria-label="Play {e(label)} video with sound"><span></span></button></div><figcaption>{e(label)}</figcaption></figure>'
             for k, label in g["items"])
         groups.append(f'<div class="reel-group reveal"><h4>{e(g["group"])}</h4><div class="reel-row">{items}</div></div>')
-    return "".join(groups)
+    return ('<div class="reel-groups" id="reel-groups">' + "".join(groups) + '</div>'
+            '<div class="more"><button class="more__btn" data-more="reels" aria-controls="reel-groups"></button></div>')
 
 
 GENERATED = {"reels": reels, "gallery": gallery, "funnels": funnels, "featured": featured, "rail": rail, "timeline": timeline, "cases": cases}
