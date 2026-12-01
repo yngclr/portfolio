@@ -69,7 +69,7 @@
 
   /* ---- hero intro ---- */
   requestAnimationFrame(() => setTimeout(() => root.classList.add('is-loaded'), 60));
-  document.querySelectorAll('.hero .reveal, .page-hero .reveal').forEach((el, i) => {
+  document.querySelectorAll('.hero .reveal, .xhero .reveal, .page-hero .reveal').forEach((el, i) => {
     el.style.transitionDelay = `${250 + i * 90}ms`;
     requestAnimationFrame(() => setTimeout(() => el.classList.add('is-in'), 60));
   });
