@@ -1,7 +1,10 @@
 """All editable content for the generated parts of the site."""
 
 SITE = {
-    "booking": "https://ellenjoycalaor1995.systeme.io/contact-page",
+    # Booking calendar on contact.html#book. Paste the Web app URL of your booking
+    # script here (see booking/SETUP.md), then run build.py.
+    # Left empty, the live site shows email and WhatsApp buttons instead.
+    "booking_api": "https://script.google.com/macros/s/AKfycbwQ04Uq5SE5yJThZRg88Gun65sAleZvUFCWih-otHUgdkQ1rppSLzVRgHMXaLW9UNZP/exec",
     "mailto": "mailto:ellenjoydcalaor@gmail.com?subject=Discovery%20Call%20Inquiry&amp;body=Hi%20Ellen%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20I%27d%20like%20to%20learn%20more%20about%20working%20together.%0A%0ABusiness%20Name%3A%0AWebsite%20or%20Instagram%3A%0AWhat%20I%20need%20help%20with%3A%0AMy%20biggest%20bottleneck%20right%20now%3A%0AMonthly%20support%20budget%3A%0A%0AThank%20you%21",
     "whatsapp": "https://wa.me/639619568203?text=Hi%20Ellen%2C%20I%20came%20across%20your%20portfolio%20and%20I%27d%20like%20to%20learn%20more%20about%20working%20together.",
 }

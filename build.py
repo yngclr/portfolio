@@ -191,11 +191,64 @@ def reels():
             '<div class="more"><button class="more__btn" data-more="reels" aria-controls="reel-groups"></button></div>')
 
 
-GENERATED = {"reels": reels, "gallery": gallery, "funnels": funnels, "featured": featured, "rail": rail, "timeline": timeline, "cases": cases}
+def calendar():
+    api = SITE.get("booking_api", "").strip()
+    widget = f'''<div class="bk" data-api="{e(api)}" data-len="30">
+  <aside class="bk__side">
+    <p class="bk__k">discovery call</p>
+    <h3>Free <em>discovery call</em></h3>
+    <ul class="bk__meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Google Meet</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="bk__tz">Your time zone</span></li>
+    </ul>
+    <p class="bk__note">A short call to see if I can support your business. Times show in your own time zone.</p>
+    <p class="bk__chosen" hidden></p>
+  </aside>
+  <div class="bk__main" aria-live="polite">
+    <div class="bk__step bk__pick">
+      <div class="bk__cal">
+        <div class="bk__mhead"><button type="button" class="bk__nav" data-dir="-1" aria-label="Previous month">←</button><span class="bk__month"></span><button type="button" class="bk__nav" data-dir="1" aria-label="Next month">→</button></div>
+        <div class="bk__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+        <div class="bk__days" role="grid"></div>
+      </div>
+      <div class="bk__slots">
+        <p class="bk__day">Pick a day</p>
+        <div class="bk__times"><p class="bk__msg">Loading times…</p></div>
+      </div>
+    </div>
+    <form class="bk__step bk__form" hidden novalidate>
+      <button type="button" class="bk__back">← Change time</button>
+      <p class="bk__when"></p>
+      <div class="bk__fields">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="bk__wide">Business name or website<input name="business" autocomplete="organization"></label>
+        <label class="bk__wide">What do you need help with?<textarea name="notes" rows="3"></textarea></label>
+        <label class="bk__hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="bk__err" role="alert" hidden></p>
+      <button type="submit" class="btn btn--ink btn--lg bk__submit">Confirm booking</button>
+    </form>
+    <div class="bk__step bk__done" hidden>
+      <span class="bk__tick" aria-hidden="true">✓</span>
+      <h3>You’re <em>booked.</em></h3>
+      <p class="bk__done-when"></p>
+      <p class="bk__done-note"></p>
+    </div>
+  </div>
+</div>'''
+    fallback = ('<div class="cal__empty bk-fallback" hidden><p>My booking calendar is being set up. In the meantime, message me and I’ll send you a time.</p>'
+                f'<div class="contact__actions"><a class="btn btn--ink" href="{SITE["mailto"]}">Email me</a>'
+                f'<a class="btn btn--ghost" href="{SITE["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a></div></div>')
+    return widget + fallback
+
+
+GENERATED = {"calendar": calendar, "reels": reels, "gallery": gallery, "funnels": funnels, "featured": featured, "rail": rail, "timeline": timeline, "cases": cases}
 
 import time
 ASSET_V = str(int(time.time()))
-layout = (SRC / "layout.html").read_text().replace("assets/css/style.css", "assets/css/style.css?v=" + ASSET_V).replace("assets/js/main.js", "assets/js/main.js?v=" + ASSET_V)
+layout = (SRC / "layout.html").read_text().replace("assets/css/style.css", "assets/css/style.css?v=" + ASSET_V).replace("assets/js/main.js", "assets/js/main.js?v=" + ASSET_V).replace("assets/js/booking.js", "assets/js/booking.js?v=" + ASSET_V)
 parts = {p.stem: p.read_text() for p in (SRC / "parts").glob("*.html")}
 
 for page in sorted((SRC / "pages").glob("*.html")):

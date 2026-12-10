@@ -9,11 +9,11 @@
 <meta property="og:description" content="{{description}}">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#14120F">
+<meta name="theme-color" content="#F7F2EA">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="{{page}}">
@@ -33,7 +33,7 @@
       <a href="work.html" data-nav="work">Work</a>
       <a href="contact.html" data-nav="contact">Contact</a>
     </nav>
-    <a class="btn btn--ink nav__cta magnetic" href="contact.html">Book a call</a>
+    <a class="avail nav__cta" href="contact.html#book"><span class="dot"></span>Available for work</a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -42,7 +42,7 @@
     <a href="services.html">Services</a>
     <a href="work.html">Work</a>
     <a href="contact.html">Contact</a>
-    <a class="btn btn--ink" href="{{booking}}" target="_blank" rel="noopener">Book a discovery call ↗</a>
+    <a class="btn btn--ink" href="contact.html#book">Book a discovery call ↗</a>
   </div>
 </header>
 
@@ -54,9 +54,9 @@
   <div class="wrap contact__inner">
     <p class="label reveal">Let’s work together</p>
     <h2 class="contact__title split">I might be the support your business <em>is looking for.</em></h2>
-    <p class="section__sub reveal">Whether you need someone to build your systems, run your lead gen, manage your operations, or make sure nothing falls through the cracks, let’s talk. No fluff, just clarity.</p>
+    <p class="section__sub reveal">If you need someone to run your ads, build the funnel behind them and keep the follow-up tidy, let’s talk.</p>
     <div class="contact__actions reveal">
-      <a class="btn btn--ink btn--lg magnetic" href="{{booking}}" target="_blank" rel="noopener">Book a free discovery call <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ink btn--lg" href="contact.html#book">Book a free discovery call <span aria-hidden="true">↗</span></a>
       <a class="btn btn--ghost btn--lg" href="{{mailto}}">Email me</a>
       <a class="btn btn--ghost btn--lg" href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp</a>
     </div>
@@ -76,7 +76,7 @@
     <div class="footer__contact">
       <a href="{{mailto}}">Email</a>
       <a href="{{whatsapp}}" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="{{booking}}" target="_blank" rel="noopener">Book a call ↗</a>
+      <a href="contact.html#book">Book a call ↗</a>
     </div>
   </div>
   <div class="wrap footer__base"><span>© <span class="js-year">2026</span> Ellen Calaor</span><span>Based in the Philippines · Working with US, UK &amp; global teams</span></div>
@@ -89,5 +89,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
 </body>
 </html>

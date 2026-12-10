@@ -65,11 +65,11 @@
     walk(el);
     el.querySelectorAll('.w > span').forEach((s, i) => { s.style.transitionDelay = `${Math.min(i * 45, 700)}ms`; });
   };
-  if (!reduce) document.querySelectorAll('.split').forEach(splitWords);
+  /* word-by-word heading reveal switched off: headings now fade in as one block */
 
   /* ---- hero intro ---- */
   requestAnimationFrame(() => setTimeout(() => root.classList.add('is-loaded'), 60));
-  document.querySelectorAll('.hero .reveal, .xhero .reveal, .page-hero .reveal').forEach((el, i) => {
+  document.querySelectorAll('.hero .reveal, .xhero .reveal, .sh .reveal, .page-hero .reveal').forEach((el, i) => {
     el.style.transitionDelay = `${250 + i * 90}ms`;
     requestAnimationFrame(() => setTimeout(() => el.classList.add('is-in'), 60));
   });
@@ -128,8 +128,16 @@
     upd(); window.addEventListener('scroll', upd, { passive: true });
   }
 
-  /* ---- magnetic buttons ---- */
-  if (fine && !reduce) document.querySelectorAll('.magnetic').forEach(b => {
+  /* ---- flip cards: hover flips on desktop, tap/Enter/Space flips anywhere ---- */
+  document.querySelectorAll('.flip').forEach(card => {
+    const flip = () => { const on = card.classList.toggle('is-flipped'); card.setAttribute('aria-pressed', on); };
+    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    card.addEventListener('click', e => { if (!hover && !e.target.closest('a')) flip(); });
+    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); flip(); } });
+  });
+
+  /* ---- magnetic buttons (off) ---- */
+  if (false) document.querySelectorAll('.magnetic').forEach(b => {
     b.addEventListener('mousemove', e => {
       const r = b.getBoundingClientRect();
       b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
