@@ -12,12 +12,13 @@ const CONFIG = {
   NOTICE_HOURS: 12,                 // earliest booking: this many hours from now
   DAYS_AHEAD: 30,                   // how far ahead people can book
   // Working hours per weekday (1 = Monday ... 7 = Sunday), in TIMEZONE. Empty list = day off.
+  // 20:00-24:00 Manila = 7-11 AM New York / 4-8 AM Los Angeles, same weekday.
   HOURS: {
-    1: [['09:00', '17:00']],
-    2: [['09:00', '17:00']],
-    3: [['09:00', '17:00']],
-    4: [['09:00', '17:00']],
-    5: [['09:00', '17:00']],
+    1: [['20:00', '24:00']],
+    2: [['20:00', '24:00']],
+    3: [['20:00', '24:00']],
+    4: [['20:00', '24:00']],
+    5: [['20:00', '24:00']],
     6: [],
     7: [],
   },
@@ -122,8 +123,9 @@ function computeSlots_(nowMs, busy, cfg, offsetFn) {
     const off = offsetFn(ymd, cfg.TIMEZONE);
     const wd = ((new Date(ymd + 'T12:00:00Z').getUTCDay() + 6) % 7) + 1;                 // 1=Mon..7=Sun
     (cfg.HOURS[wd] || []).forEach(([a, b]) => {
-      const from = Date.parse(ymd + 'T' + a + ':00' + off);
-      const to = Date.parse(ymd + 'T' + b + ':00' + off);
+      const midnight = Date.parse(ymd + 'T00:00:00' + off);
+      const mins = t => { const [h, m] = t.split(':'); return (+h * 60 + +m) * 60000; };  // '24:00' = end of day
+      const from = midnight + mins(a), to = midnight + mins(b);
       for (let s = from; s + step <= to; s += step) {
         if (s < earliest || s > nowMs + cfg.DAYS_AHEAD * 864e5) continue;
         const clash = busy.some(([bs, be]) => s < be + buf && s + step > bs - buf);

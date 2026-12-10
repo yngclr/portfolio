@@ -49,7 +49,12 @@
     try {
       if (demo) slots = demoSlots();
       else {
-        const r = await fetch(api + (api.includes('?') ? '&' : '?') + 'action=slots');
+        // Google can take a while to wake the calendar script after a quiet spell
+        const slow = setTimeout(() => {
+          const m = $('.bk__times .bk__msg');
+          if (m) m.textContent = 'Waking up my calendar, a few more seconds…';
+        }, 4000);
+        const r = await fetch(api + (api.includes('?') ? '&' : '?') + 'action=slots').finally(() => clearTimeout(slow));
         const j = await r.json();
         if (!j.ok) throw new Error(j.error || 'failed');
         slots = j.slots;
