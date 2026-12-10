@@ -256,6 +256,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     m = re.match(r"\s*<!--(\{.*?\})-->\s*", raw, re.S)
     meta = json.loads(m.group(1))
     out = layout.replace("{{content}}", raw[m.end():])
+    out = out.replace("{{pageurl}}", "" if page.name == "index.html" else page.name)
     for k, v in parts.items():
         out = out.replace("{{" + k + "}}", v)
     for k, fn in GENERATED.items():
